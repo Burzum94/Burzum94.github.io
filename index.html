@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050507">
+    <meta name="color-scheme" content="dark">
+    <title>BURZUM // Senior Electronic & Full Stack Software Engineer</title>
+    <meta name="description" content="Portfolio of Gonzalo Lizcano (Burzum) - Senior Electronic & Full Stack Software Engineer. Ultraminimalist design & Rock/Metalhead aesthetic.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet CSS for radar map preview -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Electric Cursor Glow -->
+    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="#hero" class="logo">
+                <span class="logo-symbol">👾</span>
+                <span class="logo-text">BURZUM<span class="dot">.</span></span>
+            </a>
+            <nav class="nav-menu" id="navMenu">
+                <a href="#about" class="nav-link" data-i18n="nav_philosophy">Philosophy</a>
+                <a href="#experience" class="nav-link" data-i18n="nav_experience">Experience</a>
+                <a href="#projects" class="nav-link" data-i18n="nav_projects">Projects</a>
+                <a href="#github" class="nav-link">GitHub API</a>
+                <a href="#skills" class="nav-link" data-i18n="nav_arsenal">Arsenal</a>
+                <a href="#terminal" class="nav-link">CLI & Bot</a>
+                <a href="#contact" class="nav-link" data-i18n="nav_contact">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="lang-switch-btn" id="langSwitchBtn" onclick="toggleLanguage()" title="Switch Language">
+                    <span id="langLabel">ES 🌐</span>
+                </button>
+                <a href="#contact" class="btn-mini-neon" data-i18n="btn_lets_talk">¡Conectemos!</a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-controls="navMenuMobile" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Dropdown Menu -->
+        <nav class="nav-menu-mobile" id="navMenuMobile">
+            <a href="#about" class="nav-link" data-i18n="nav_philosophy" onclick="toggleMobileMenu()">Philosophy</a>
+            <a href="#experience" class="nav-link" data-i18n="nav_experience" onclick="toggleMobileMenu()">Experience</a>
+            <a href="#projects" class="nav-link" data-i18n="nav_projects" onclick="toggleMobileMenu()">Projects</a>
+            <a href="#github" class="nav-link" onclick="toggleMobileMenu()">GitHub API</a>
+            <a href="#skills" class="nav-link" data-i18n="nav_arsenal" onclick="toggleMobileMenu()">Arsenal</a>
+            <a href="#terminal" class="nav-link" onclick="toggleMobileMenu()">CLI & Bot</a>
+            <a href="#contact" class="nav-link" data-i18n="nav_contact" onclick="toggleMobileMenu()">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- A. HERO SECTION - PORTRAIT-LED PROFESSIONAL INTRO -->
+        <section id="hero" class="hero-section-sketch">
+            <div class="hero-bg-grid"></div>
+            <div class="container hero-sketch-container">
+                
+                <!-- Left Column: Corporate Portrait -->
+                <div class="sketch-photo-col">
+                    <figure class="sketch-card profile-card">
+                        <div class="sketch-glow"></div>
+                        <div class="sketch-img-wrapper">
+                            <img src="Gonzalo%20Lizcano%20-%20foto%20corporativa.jpg" alt="Gonzalo Lizcano - Senior Electronic & Full Stack Software Engineer" class="sketch-img" loading="eager" fetchpriority="high" decoding="async">
+                        </div>
+                        <figcaption class="profile-card-caption">
+                            <span class="profile-badge" data-i18n="hero_badge">4+ years · Colombian Aerospace Force</span>
+                            <p class="profile-location">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                <span data-i18n="hero_location">Medellín, Colombia · Remote</span>
+                            </p>
+                        </figcaption>
+                    </figure>
+                </div>
+
+                <!-- Right Column: Professional Identity -->
+                <div class="sketch-content-col">
+                    <p class="hero-eyebrow">
+                        <span class="eyebrow-line"></span>
+                        <span data-i18n="hero_eyebrow">ELECTRONIC & SOFTWARE ENGINEER</span>
+                    </p>
+
+                    <p class="hero-brand" aria-label="Brand name Burzum">BURZUM</p>
+
+                    <h1 class="hero-name">
+                        <span class="hero-name-main">Gonzalo</span>
+                        <span class="hero-name-main">Lizcano</span>
+                    </h1>
+
+                    <p class="hero-role" data-i18n="hero_role">Senior Electronic & Full Stack Software Engineer</p>
+
+                    <div class="hero-roles-line" aria-label="Professional roles">
+                        <span class="role-pill" data-i18n="role_electronic">Electronic Engineer</span>
+                        <span class="role-pill" data-i18n="role_software">Software Engineer</span>
+                        <span class="role-pill" data-i18n="role_fullstack">FullStack Senior</span>
+                    </div>
+                    
+                    <p class="sketch-desc hero-summary" data-i18n="hero_desc">
+                        Electronic Engineer with 4+ years of professional experience in the Colombian Aerospace Force, focused on software analysis, requirements engineering, and building reliable, high-performance systems that connect business needs with clean technical solutions.
+                    </p>
+
+                    <div class="hero-cta-row">
+                        <a href="HV_Gonzalo_Lizcano%20AC.pdf" download="HV_Gonzalo_Lizcano_AC.pdf" class="sketch-btn-cyan hero-btn-primary">
+                            <span data-i18n="btn_cv">Download CV (PDF)</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                        </a>
+                        <a href="#projects" class="sketch-btn-dark hero-btn-secondary">
+                            <span data-i18n="btn_explore">View Projects</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+
+                    <div class="hero-contact-row" aria-label="Contact links">
+                        <a href="https://github.com/Burzum94" target="_blank" rel="noopener" class="hero-contact-link">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                            <span>GitHub</span>
+                        </a>
+                        <span class="hero-contact-sep" aria-hidden="true">/</span>
+                        <a href="https://www.linkedin.com/in/gonzalo-lizcano/" target="_blank" rel="noopener" class="hero-contact-link">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"></path><circle cx="4" cy="4" r="2"></circle></svg>
+                            <span>LinkedIn</span>
+                        </a>
+                        <span class="hero-contact-sep" aria-hidden="true">/</span>
+                        <a href="mailto:lizcanogonzalo2010@gmail.com" class="hero-contact-link">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            <span>Email</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+            <div class="metal-divider"></div>
+        </section>
+
+        <!-- B. FILOSOFÍA DE INGENIERÍA & METODOLOGÍA -->
+        <section id="about" class="section about-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">// 01. ENGINEERING PHILOSOPHY</span>
+                    <h2 class="section-title" data-i18n="phil_title">Clean Code &amp; Rock Solid Systems</h2>
+                    <p class="section-subtitle" data-i18n="phil_subtitle">Robust architecture, extreme maintainability, and millimeter precision without compromise.</p>
+                </div>
+
+                <div class="philosophy-grid">
+                    <div class="phil-card">
+                        <div class="phil-icon">🏛️</div>
+                        <h3 data-i18n="phil_card1_title">Clean Architecture</h3>
+                        <p data-i18n="phil_card1_desc">Complete decoupling of business logic from frameworks and databases, ensuring long-term testability and evolution.</p>
+                    </div>
+                    <div class="phil-card">
+                        <div class="phil-icon">⚙️</div>
+                        <h3 data-i18n="phil_card2_title">SOLID Principles</h3>
+                        <p data-i18n="phil_card2_desc">Object-oriented design and GoF design patterns rigorously applied to prevent technical debt and scale under high demand.</p>
+                    </div>
+                    <div class="phil-card">
+                        <div class="phil-icon">🧪</div>
+                        <h3 data-i18n="phil_card3_title">TDD &amp; Pytest</h3>
+                        <p data-i18n="phil_card3_desc">Comprehensive unit and integration test coverage. Quality guaranteed prior to every production deployment.</p>
+                    </div>
+                    <div class="phil-card">
+                        <div class="phil-icon">🔒</div>
+                        <h3 data-i18n="phil_card4_title">Security & Performance</h3>
+                        <p data-i18n="phil_card4_desc">Latency optimization, secure data handling, robust Pydantic v2 validation, and distributed systems resilience.</p>
+                    </div>
+                </div>
+
+                <div class="metrics-bar">
+                    <div class="metric-item">
+                        <span class="metric-number">100%</span>
+                        <span class="metric-label" data-i18n="metric_1">Test Coverage & Rigor</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-number">+5 yrs</span>
+                        <span class="metric-label" data-i18n="metric_2">Software Analysis & Development Experience</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-number">24/7</span>
+                        <span class="metric-label" data-i18n="metric_3">Production Reliability</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-number">Senior</span>
+                        <span class="metric-label" data-i18n="metric_4">Full Stack & Electronic</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCIA PROFESIONAL / TIMELINE (FAC Y MÁS) -->
+        <section id="experience" class="section experience-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">// 01.1 PROFESSIONAL TIMELINE</span>
+                    <h2 class="section-title" data-i18n="exp_title">Aerospace & Engineering Experience</h2>
+                    <p class="section-subtitle" data-i18n="exp_subtitle">Proven track record in high-responsibility environments, software analysis, and systems optimization.</p>
+                </div>
+
+                <div class="timeline-container">
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-date">4+ Years</span>
+                            <h3>Colombian Aerospace Force (FAC)</h3>
+                            <span class="timeline-role">Electronic & Software Engineer</span>
+                            <p data-i18n="exp_fac_desc">Led mission-critical software analysis, requirements engineering, and process optimization. Bridged hardware and software systems to enhance operational efficiency, data reliability, and mission readiness.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-date">Senior Level</span>
+                            <h3>Full Stack Software Architect & Developer</h3>
+                            <span class="timeline-role">Python, FastAPI, JavaScript, SQL</span>
+                            <p data-i18n="exp_full_desc">Designed and built production-grade web applications, RESTful APIs, and operational platforms (ERP systems, meteorological tracking radars) implementing Clean Architecture and TDD.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- C. SHOWCASE DE PROYECTOS DESTACADOS -->
+        <section id="projects" class="section projects-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">// 02. FEATURED WORK</span>
+                    <h2 class="section-title" data-i18n="proj_title">High-Impact Systems</h2>
+                    <p class="section-subtitle" data-i18n="proj_subtitle">Flagship projects built with production-grade architecture and optimal performance.</p>
+                </div>
+
+                <div class="projects-grid">
+                    <!-- Project 1 -->
+                    <div class="project-card">
+                        <div class="project-glow"></div>
+                        <div class="project-top">
+                            <span class="project-cat">Fullstack GastroPub ERP</span>
+                            <h3 class="project-name">BURZUM BEER V1.1</h3>
+                        </div>
+                        <p class="project-desc" data-i18n="proj1_desc">
+                            ERP and gastronomy point of sale system optimized for inventory control, real-time order management, billing, and high-performance analytical reporting.
+                        </p>
+                        <div class="project-stack">
+                            <span>FastAPI</span>
+                            <span>SQLAlchemy ORM</span>
+                            <span>Pytest</span>
+                            <span>SQLite</span>
+                            <span>JS Vanilla</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://burzum94.pythonanywhere.com/" target="_blank" rel="noopener" class="btn-link">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                                <span data-i18n="demo_live">Live Demo</span>
+                            </a>
+                            <a href="https://github.com/Burzum94/Burzum_Beer_V1.1" target="_blank" rel="noopener" class="btn-link secondary">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                                GitHub Repo
+                            </a>
+                            <button class="btn-modal-trigger" onclick="openArchitectureModal('beer')">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                                <span data-i18n="arch_db">DB Architecture</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="project-card">
+                        <div class="project-glow"></div>
+                        <div class="project-top">
+                            <span class="project-cat">Airline Operational Platform & SIMFAC</span>
+                            <h3 class="project-name">BURZUM FLIGHTS V2.0</h3>
+                        </div>
+                        <p class="project-desc" data-i18n="proj2_desc">
+                            Advanced airline operational platform featuring SIMFAC Weather integration, real-time interactive radar, and clean architecture based on SOLID principles.
+                        </p>
+                        <div class="project-stack">
+                            <span>Clean Architecture</span>
+                            <span>FastAPI</span>
+                            <span>Leaflet.js</span>
+                            <span>WebSockets</span>
+                            <span>Pytest</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/Burzum94/Burzum_Flights" target="_blank" rel="noopener" class="btn-link">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                                GitHub Repo
+                            </a>
+                            <button class="btn-modal-trigger" onclick="openRadarModal()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+                                <span data-i18n="radar_preview">2D Radar Preview</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- D. REPOSITORIOS EN TIEMPO REAL (GITHUB API) -->
+        <section id="github" class="section github-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">// 03. LIVE GITHUB REPOS</span>
+                    <h2 class="section-title" data-i18n="gh_title">Open Source & Activity</h2>
+                    <p class="section-subtitle" data-i18n="gh_subtitle">Public repositories updated in real-time via the GitHub REST API.</p>
+                </div>
+
+                <div class="github-grid" id="githubReposGrid">
+                    <div class="github-loader">
+                        <div class="spinner"></div>
+                        <p data-i18n="loading_repos">Loading repositories from GitHub...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- E. ARSENAL TÉCNICO & MATRIZ DE COMPETENCIAS -->
+        <section id="skills" class="section skills-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">// 04. TECHNICAL MATRIX & BADGES</span>
+                    <h2 class="section-title" data-i18n="skills_title">Technical Arsenal</h2>
+                    <p class="section-subtitle" data-i18n="skills_subtitle">Toolset, certifications, and mastered technologies for high-level full-stack and electronic engineering.</p>
+                </div>
+
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <div class="cat-header">
+                            <span class="cat-icon">🐍</span>
+                            <h3 data-i18n="cat_backend">Backend & Systems</h3>
+                        </div>
+                        <ul class="skill-list">
+                            <li><span>Python (Advanced)</span><div class="skill-bar"><div class="skill-fill" style="width: 95%;"></div></div></li>
+                            <li><span>FastAPI & REST APIs</span><div class="skill-bar"><div class="skill-fill" style="width: 95%;"></div></div></li>
+                            <li><span>SQLAlchemy ORM</span><div class="skill-bar"><div class="skill-fill" style="width: 90%;"></div></div></li>
+                            <li><span>Pydantic v2</span><div class="skill-bar"><div class="skill-fill" style="width: 90%;"></div></div></li>
+                            <li><span>Pytest & TDD</span><div class="skill-bar"><div class="skill-fill" style="width: 92%;"></div></div></li>
+                            <li><span>Clean Architecture</span><div class="skill-bar"><div class="skill-fill" style="width: 95%;"></div></div></li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="cat-header">
+                            <span class="cat-icon">💻</span>
+                            <h3 data-i18n="cat_frontend">Frontend Development</h3>
+                        </div>
+                        <ul class="skill-list">
+                            <li><span>HTML5 / Semantic UI</span><div class="skill-bar"><div class="skill-fill" style="width: 95%;"></div></div></li>
+                            <li><span>CSS3 / Flexbox / Grid</span><div class="skill-bar"><div class="skill-fill" style="width: 92%;"></div></div></li>
+                            <li><span>JavaScript (ES6+)</span><div class="skill-bar"><div class="skill-fill" style="width: 90%;"></div></div></li>
+                            <li><span>Tailwind CSS & Styling</span><div class="skill-bar"><div class="skill-fill" style="width: 88%;"></div></div></li>
+                            <li><span>Interactive Animations</span><div class="skill-bar"><div class="skill-fill" style="width: 88%;"></div></div></li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="cat-header">
+                            <span class="cat-icon">⚡</span>
+                            <h3 data-i18n="cat_electronic">Electronic & Hardware</h3>
+                        </div>
+                        <ul class="skill-list">
+                            <li><span>Electronic Engineering</span><div class="skill-bar"><div class="skill-fill" style="width: 95%;"></div></div></li>
+                            <li><span>Embedded Systems / IoT</span><div class="skill-bar"><div class="skill-fill" style="width: 90%;"></div></div></li>
+                            <li><span>Hardware-Software Integration</span><div class="skill-bar"><div class="skill-fill" style="width: 92%;"></div></div></li>
+                            <li><span>Microcontrollers & Sensors</span><div class="skill-bar"><div class="skill-fill" style="width: 88%;"></div></div></li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="cat-header">
+                            <span class="cat-icon">🏅</span>
+                            <h3 data-i18n="cat_badges">Certifications & Badges</h3>
+                        </div>
+                        <div class="badges-mini-grid">
+                            <div class="badge-item">
+                                <span class="badge-em">🛡️</span>
+                                <div>
+                                    <strong>Aerospace Software Eng.</strong>
+                                    <span>FAC Certified</span>
+                                </div>
+                            </div>
+                            <div class="badge-item">
+                                <span class="badge-em">🐍</span>
+                                <div>
+                                    <strong>Advanced Python & API</strong>
+                                    <span>FastAPI & Pydantic Master</span>
+                                </div>
+                            </div>
+                            <div class="badge-item">
+                                <span class="badge-em">🏛️</span>
+                                <div>
+                                    <strong>Clean Architecture</strong>
+                                    <span>SOLID & TDD Practitioner</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- F. CONSOLA INTERACTIVA CLI & AI CHATBOT -->
+        <section id="terminal" class="section terminal-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">// 05. INTERACTIVE CLI & AI RECRUITER ASSISTANT</span>
+                    <h2 class="section-title" data-i18n="term_title">Senior Terminal & AI Assistant</h2>
+                    <p class="section-subtitle" data-i18n="term_subtitle">Interact with Burzum's intelligent recruiter chatbot or type senior system commands.</p>
+                </div>
+
+                <div class="terminal-window">
+                    <div class="terminal-bar">
+                        <div class="terminal-dots">
+                            <span class="dot-red"></span>
+                            <span class="dot-yellow"></span>
+                            <span class="dot-green"></span>
+                        </div>
+                        <span class="terminal-title">burzum@obsidian-ai-assistant:~</span>
+                        <div class="terminal-mode-switch">
+                            <button id="modeCliBtn" class="term-mode-btn active" onclick="switchTermMode('cli')">CLI Mode</button>
+                            <button id="modeChatBtn" class="term-mode-btn" onclick="switchTermMode('chat')">AI Recruiter Chat 🤖</button>
+                        </div>
+                    </div>
+                    <div class="terminal-body" id="terminalBody">
+                        <div class="term-output">
+                            <span>Burzum Obsidian Core v2.9 initialized.</span>
+                            <span id="termWelcomeMsg">Type <strong class="hl-cyan">help</strong> for system commands or ask the AI assistant about Gonzalo Lizcano's skills, background, Aerospace Force experience, and availability.</span>
+                        </div>
+                    </div>
+                    <div class="terminal-input-line">
+                        <span class="term-prompt" id="termPromptLabel">burzum@system:~$</span>
+                        <input type="text" id="terminalInput" autocomplete="off" spellcheck="false" placeholder="Type a command or chat with AI (e.g. 'What is your Aerospace Force background?')...">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- G. CONTACTO & PIE DE PÁGINA -->
+        <section id="contact" class="section contact-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">// 06. GET IN TOUCH</span>
+                    <h2 class="section-title" data-i18n="contact_title">Direct Contact</h2>
+                    <p class="section-subtitle" data-i18n="contact_subtitle">Ready to build high-performance systems? Let's discuss your next engineering challenge.</p>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h3 data-i18n="contact_h3">Initiate Collaboration</h3>
+                        <p data-i18n="contact_desc">As an Electronic Engineer and Software Engineer, I am open to software architecture challenges, high-precision backend development, and technical leadership opportunities.</p>
+                        
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <span class="c-icon">📍</span>
+                                <div>
+                                    <span class="c-label" data-i18n="c_loc_label">Location</span>
+                                    <span class="c-val" data-i18n="c_loc_val">Medellín, Colombia - Remote</span>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <span class="c-icon">✉️</span>
+                                <div>
+                                    <span class="c-label" data-i18n="c_email_label">Direct Email</span>
+                                    <span class="c-val">lizcanogonzalo2010@gmail.com</span>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <span class="c-icon">🟢</span>
+                                <div>
+                                    <span class="c-label" data-i18n="c_status_label">Current Status</span>
+                                    <span class="c-val" data-i18n="c_status_val">Available for immediate hire</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form class="contact-form" id="contactForm" onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <label for="name" data-i18n="form_name">Your Name</label>
+                            <input type="text" id="name" required placeholder="E.g. Alex Vance">
+                        </div>
+                        <div class="form-group">
+                            <label for="email" data-i18n="form_email">Your Email</label>
+                            <input type="email" id="email" required placeholder="alex@company.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="message" data-i18n="form_msg">Message</label>
+                            <textarea id="message" rows="5" required placeholder="Details about the opportunity or project..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary-neon full-width">
+                            <span data-i18n="form_btn">Send Message</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                        </button>
+                        <div id="formSuccess" class="form-success-msg hidden" data-i18n="form_success">
+                            Your email client was opened. If needed, review and send the message to complete your contact request.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-left">
+                <span class="logo-text">BURZUM<span class="dot">.</span></span>
+                <p data-i18n="footer_tagline">Designed & Built with Electric Energy & Code.</p>
+            </div>
+            <div class="footer-center" id="liveClock">
+                00:00:00 UTC
+            </div>
+            <div class="footer-right">
+                <p data-i18n="footer_copy">Copyright © 2026 Burzum. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModals()" aria-hidden="true">
+        <!-- Architecture Modal -->
+        <div class="modal-box" id="architectureModal" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="architectureModalTitle">
+            <div class="modal-header">
+                <h3 id="architectureModalTitle" data-i18n="mod_arch_title">Relational Architecture - BURZUM BEER V1.1</h3>
+                <button class="modal-close" type="button" onclick="closeModals()" aria-label="Close modal">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="arch-ascii">
+                    <pre>
+[ CLIENT / JS VANILLA ] 
+        │ (REST JSON)
+        ▼
+[ FastAPI Router Layer ] 
+        │ 
+        ▼
+[ Pydantic v2 Validation Schemas ] 
+        │ 
+        ▼
+[ Clean Architecture Use Cases ] 
+        │ 
+        ▼
+[ SQLAlchemy ORM Models ] ──► [ SQLite3 Database ]
+        │
+        ▼
+[ Pytest Integration Suite (100% Coverage) ]
+                    </pre>
+                </div>
+                <p class="modal-desc" data-i18n="mod_arch_desc">Simplified diagram of decoupled layers, ensuring maintainability and rigorous testing through Pytest.</p>
+            </div>
+        </div>
+
+        <!-- Radar Modal -->
+        <div class="modal-box large" id="radarModal" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="radarModalTitle">
+            <div class="modal-header">
+                <h3 id="radarModalTitle" data-i18n="mod_radar_title">2D Radar & SIMFAC Weather Preview - BURZUM FLIGHTS V2.0</h3>
+                <button class="modal-close" type="button" onclick="closeModals()" aria-label="Close modal">×</button>
+            </div>
+            <div class="modal-body">
+                <div id="mapContainer" style="width: 100%; height: 350px; border-radius: 8px; border: 1px solid rgba(0,240,255,0.3);"></div>
+                <p class="modal-desc" data-i18n="mod_radar_desc" style="margin-top: 15px;">Interactive operational simulator with Leaflet.js for trajectory tracking and real-time SIMFAC weather conditions.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <!-- JavaScript Files -->
+    <script src="github-api.js"></script>
+    <script src="terminal.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
