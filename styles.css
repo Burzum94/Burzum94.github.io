@@ -305,14 +305,18 @@ body {
     position: relative;
     z-index: 2;
     width: 100%;
+    display: flex;
+    justify-content: center;
 }
 
 .hero-minimal-card {
+    width: 100%;
     max-width: 860px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     text-align: center;
     padding: 1rem 0 0.5rem;
 }
@@ -330,8 +334,10 @@ body {
 }
 
 .hero-portrait-card {
+    width: min(100%, 430px);
     max-width: 430px;
     margin: 0.35rem auto 1.25rem;
+    align-self: center;
 }
 
 .sketch-glow {
@@ -402,7 +408,11 @@ body {
     text-transform: uppercase;
 }
 
-.hero-brand-center { margin-bottom: 0.6rem; }
+.hero-brand-center { 
+    margin-bottom: 0.6rem; 
+    text-align: center;
+    width: 100%;
+}
 
 .hero-name {
     margin: 0;
@@ -411,7 +421,10 @@ body {
     max-width: 100%;
 }
 
-.hero-name-center { text-align: center; }
+.hero-name-center { 
+    text-align: center; 
+    width: 100%;
+}
 
 .hero-name-main {
     display: block;
@@ -434,6 +447,9 @@ body {
 
 .hero-role-center {
     max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
 }
 
 .hero-roles-line {
@@ -447,6 +463,8 @@ body {
 .hero-roles-center {
     justify-content: center;
     max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
     margin-bottom: 1.5rem;
 }
 
