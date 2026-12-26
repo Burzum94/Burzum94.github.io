@@ -272,12 +272,12 @@ body {
    ========================================================================== */
 .hero-section-sketch {
     min-height: auto;
-    display: flex;
-    align-items: center;
+    display: block;
     position: relative;
     padding-top: 7rem;
     padding-bottom: 1.25rem;
     overflow: hidden;
+    text-align: center;
 }
 
 .hero-bg-grid {
@@ -301,24 +301,46 @@ body {
     pointer-events: none;
 }
 
+#hero .container.hero-minimal-container,
+#hero .hero-minimal-container,
 .hero-minimal-container {
     position: relative;
     z-index: 2;
-    width: 100%;
-    display: flex;
-    justify-content: center;
+    width: min(100%, 1400px);
+    max-width: 1400px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center !important;
+    justify-content: flex-start;
+    text-align: center;
 }
 
+#hero .hero-minimal-card,
 .hero-minimal-card {
-    width: 100%;
-    max-width: 860px;
-    margin: 0 auto;
-    display: flex;
+    width: min(100%, 760px);
+    max-width: 760px;
+    margin: 0 auto !important;
+    display: flex !important;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    align-items: center !important;
+    justify-content: flex-start;
     text-align: center;
     padding: 1rem 0 0.5rem;
+}
+
+.hero-minimal-card > * {
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+#hero .hero-portrait-card,
+.hero-portrait-card {
+    display: block !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    align-self: center !important;
 }
 
 .sketch-card {
@@ -334,10 +356,21 @@ body {
 }
 
 .hero-portrait-card {
+    display: block !important;
     width: min(100%, 430px);
     max-width: 430px;
-    margin: 0.35rem auto 1.25rem;
-    align-self: center;
+    margin: 0.35rem auto 1.25rem !important;
+    align-self: center !important;
+    float: none !important;
+    position: relative;
+    left: auto;
+    right: auto;
+}
+
+.hero-portrait-card .sketch-img-wrapper {
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
 }
 
 .sketch-glow {
@@ -369,6 +402,8 @@ body {
     object-position: center 16%;
     filter: contrast(1.03) saturate(0.94) brightness(0.98);
     display: block;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .profile-scanline { display: none; }
@@ -389,6 +424,8 @@ body {
 .hero-eyebrow-center {
     justify-content: center;
     margin-bottom: 1.1rem;
+    width: 100%;
+    text-align: center;
 }
 
 .eyebrow-line {
@@ -455,7 +492,7 @@ body {
 .hero-roles-line {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.65rem;
+    gap: 0.75rem;
     margin-bottom: 1.35rem;
     width: 100%;
 }
@@ -465,20 +502,59 @@ body {
     max-width: 760px;
     margin-left: auto;
     margin-right: auto;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.6rem;
 }
 
 .role-pill {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    padding: 0.55rem 0.9rem;
-    border-radius: 8px;
-    border: 1px solid rgba(160, 165, 181, 0.2);
-    background: rgba(255,255,255,0.03);
-    color: #c9ced8;
+    justify-content: center;
+    padding: 0.7rem 1rem;
+    border-radius: 10px;
+    border: 1px solid rgba(160, 165, 181, 0.22);
+    background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015));
+    color: #d5dbe5;
     font-size: 0.8rem;
     font-weight: 600;
     letter-spacing: 0.2px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+    isolation: isolate;
+}
+
+.role-pill::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -130%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.55s ease;
+    pointer-events: none;
+}
+
+.role-pill:hover,
+.role-pill:focus-visible {
+    transform: translateY(-3px);
+    border-color: rgba(0, 240, 255, 0.45);
+    color: #f2fdff;
+    background: linear-gradient(180deg, rgba(0, 240, 255, 0.12), rgba(0, 240, 255, 0.04));
+    box-shadow: 0 10px 24px rgba(0, 240, 255, 0.12), 0 0 0 1px rgba(0, 240, 255, 0.08);
+    outline: none;
+}
+
+.role-pill:hover::before,
+.role-pill:focus-visible::before {
+    left: 140%;
+}
+
+.role-pill:active {
+    transform: translateY(-1px);
 }
 
 .role-pill:first-child {
@@ -646,24 +722,21 @@ body {
 
 /* Profile details section (below hero) */
 .profile-details-section {
-    padding-top: 3rem;
+    padding-top: 2.75rem;
     padding-bottom: 4.5rem;
 }
 
 .profile-details-container {
     display: flex;
     justify-content: center;
+    width: 100%;
 }
 
 .profile-details-minimal {
-    width: 100%;
-    max-width: 860px;
-    margin: 0 auto;
-    text-align: center;
-}
-
-.profile-tag-center {
-    display: block;
+    width: min(100%, 980px);
+    max-width: 980px;
+    margin-left: auto;
+    margin-right: auto;
     text-align: center;
 }
 
@@ -682,19 +755,30 @@ body {
 }
 
 .profile-info-card {
-    background: rgba(14, 14, 20, 0.72);
+    position: relative;
+    background: linear-gradient(180deg, rgba(16, 16, 22, 0.88), rgba(10, 10, 14, 0.88));
     border: 1px solid rgba(160, 165, 181, 0.16);
-    border-radius: 16px;
-    padding: 1.5rem 1.5rem 1.25rem;
+    border-radius: 18px;
+    padding: 1.5rem;
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    box-shadow: 0 16px 36px rgba(0,0,0,0.28);
+    overflow: hidden;
+}
+
+.profile-info-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top right, rgba(0, 240, 255, 0.08), transparent 35%);
+    pointer-events: none;
 }
 
 .profile-info-card-centered {
-    max-width: 640px;
-    margin: 0 auto;
-    text-align: left;
+    max-width: 980px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
 }
 
 .profile-info-label {
@@ -703,7 +787,7 @@ body {
     color: var(--electric-blue);
     text-transform: uppercase;
     letter-spacing: 1.5px;
-    margin-bottom: 1rem;
+    margin-bottom: 1.1rem;
     text-align: center;
 }
 
@@ -714,18 +798,70 @@ body {
     margin-bottom: 1.15rem;
 }
 
+.profile-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: stretch;
+}
+
 .profile-info-row {
     display: grid;
-    grid-template-columns: 140px minmax(0, 1fr);
-    gap: 1rem;
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+    justify-items: center;
     align-items: start;
     padding-bottom: 0.9rem;
     border-bottom: 1px solid rgba(255,255,255,0.06);
+    text-align: center;
 }
 
 .profile-info-row:last-child {
     padding-bottom: 0;
     border-bottom: none;
+}
+
+.profile-info-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0.9rem;
+    padding: 1.1rem 1rem;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    background: rgba(255,255,255,0.02);
+    text-align: left;
+    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    min-height: 150px;
+}
+
+.profile-info-item:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0, 240, 255, 0.24);
+    background: rgba(0, 240, 255, 0.04);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.22);
+}
+
+.profile-info-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--electric-blue);
+    background: rgba(0, 240, 255, 0.08);
+    border: 1px solid rgba(0, 240, 255, 0.18);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+    flex-shrink: 0;
+}
+
+.profile-info-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
 }
 
 .profile-info-key {
@@ -734,13 +870,14 @@ body {
     text-transform: uppercase;
     letter-spacing: 1px;
     font-family: var(--font-mono);
-    padding-top: 0.15rem;
+    padding-top: 0;
 }
 
 .profile-info-value {
-    color: #e3e7ee;
-    font-size: 0.94rem;
-    line-height: 1.6;
+    color: #e8edf4;
+    font-size: 0.96rem;
+    line-height: 1.65;
+    text-align: left;
 }
 
 .profile-links-row {
@@ -753,6 +890,10 @@ body {
 
 .profile-links-row-center {
     justify-content: center;
+}
+
+.profile-links-row .hero-contact-link {
+    padding: 0.45rem 0.2rem;
 }
 
 /* B. PHILOSOPHY SECTION */
@@ -1677,13 +1818,17 @@ body {
 
 /* Responsive Design */
 @media (max-width: 1200px) {
-    .hero-sketch-container {
-        grid-template-columns: minmax(300px, 390px) minmax(0, 1fr);
-        gap: 2rem;
+    .hero-minimal-card {
+        max-width: 760px;
+        margin-left: auto !important;
+        margin-right: auto !important;
     }
 
-    .hero-highlights {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .hero-portrait-card {
+        width: min(100%, 400px);
+        max-width: 400px;
+        margin-left: auto !important;
+        margin-right: auto !important;
     }
 }
 
@@ -1694,26 +1839,43 @@ body {
         padding-bottom: 1.5rem;
     }
 
+    #hero .hero-minimal-container,
+    .hero-minimal-container {
+        display: flex !important;
+        flex-direction: column;
+        align-items: center !important;
+        justify-content: flex-start;
+    }
+
+    #hero .hero-minimal-card,
     .hero-minimal-card {
         padding-top: 0.5rem;
+        align-items: center !important;
+        text-align: center;
+        margin-left: auto !important;
+        margin-right: auto !important;
     }
 
     .hero-portrait-card {
+        width: min(100%, 400px);
         max-width: 400px;
-    }
-
-    .hero-highlights {
-        grid-template-columns: 1fr;
-        max-width: 100%;
+        margin-left: auto !important;
+        margin-right: auto !important;
     }
 
     .hero-cta-row {
         max-width: 100%;
+        justify-content: center;
     }
 
-    .profile-details-grid {
+    .profile-details-minimal {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .profile-info-grid {
         grid-template-columns: 1fr;
-        gap: 1.5rem;
     }
 
     .contact-grid {
@@ -1738,6 +1900,13 @@ body {
     .hero-section-sketch {
         padding-top: 6.6rem;
         padding-bottom: 1.25rem;
+    }
+
+    #hero .hero-minimal-card,
+    .hero-minimal-card,
+    .hero-portrait-card {
+        margin-left: auto !important;
+        margin-right: auto !important;
     }
 
     .hero-eyebrow {
